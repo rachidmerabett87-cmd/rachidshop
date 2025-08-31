@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rachid Shop</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+  * {margin:0; padding:0; box-sizing:border-box; font-family: 'Cairo', sans-serif;}
+  body {background: linear-gradient(to bottom, #000000, #222222); color:#fff; overflow-x:hidden;}
+
+  /* واجهة البداية */
+  #intro {
+    position: relative;
+    width: 100vw; height: 100vh;
+    display:flex; justify-content:center; align-items:center;
+    flex-direction:column; background: linear-gradient(to bottom, #000000, #111111);
+  }
+  #intro h1 {
+    font-size:3rem; color: gold; margin-bottom: 50px; text-shadow: 2px 2px #000;
+  }
+  #box {
+    width:250px; height:150px; background: #8B4513 url('https://i.imgur.com/6y7K7h1.png') center/cover no-repeat;
+    display:flex; justify-content:center; align-items:center;
+    font-size:1.5rem; font-weight:bold; cursor:pointer; border:3px solid gold; border-radius:20px;
+    box-shadow: 0 0 20px gold;
+    transition: transform 0.5s, opacity 0.5s;
+  }
+  #box.fadeOut {
+    transform: scale(0.2) rotate(720deg);
+    opacity: 0;
+  }
+
+  /* صفحة المنتجات */
+  #products {
+    display: none; padding:50px 20px;
+  }
+  .product-grid {
+    display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:30px;
+  }
+  .product {
+    background:#111; border:2px solid gold; border-radius:15px; padding:15px; text-align:center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .product:hover {transform: scale(1.05); box-shadow: 0 0 20px gold;}
+  .product img {width:100%; border-radius:10px; margin-bottom:10px;}
+  .product h2 {color: gold; font-size:1.2rem; margin-bottom:5px;}
+  .product p {margin-bottom:10px; color:#fff;}
+  .product button {
+    background: gold; color:black; border:none; padding:10px 15px;
+    border-radius:10px; cursor:pointer; font-weight:bold; transition: 0.3s;
+  }
+  .product button:hover {background:#DAA520; color:#fff;}
+
+  /* نموذج الطلب */
+  #orderModal {
+    display:none; position:fixed; top:0; left:0; width:100vw; height:100vh;
+    background: rgba(0,0,0,0.8); justify-content:center; align-items:center;
+  }
+  #orderModal form {
+    background:#222; padding:30px; border-radius:20px; width:90%; max-width:400px;
+    display:flex; flex-direction:column; gap:15px; border:2px solid gold;
+  }
+  #orderModal input {
+    padding:10px; border-radius:10px; border:none; outline:none;
+  }
+  #orderModal div button {
+    width:48%; padding:10px; font-weight:bold; border-radius:10px; cursor:pointer; border:none;
+  }
+  #orderModal div button[type="submit"] {background: gold; color:black;}
+  #orderModal div button[type="submit"]:hover {background:#DAA520; color:#fff;}
+  #orderModal div button[type="button"] {background:#444; color:#fff;}
+  #orderModal div button[type="button"]:hover {background:#666;}
+</style>
+</head>
+<body>
+
+<!-- واجهة البداية -->
+<div id="intro">
+  <h1>Rachid Shop</h1>
+  <div id="box">اختر ملابسك الآن</div>
+  <audio id="boomAudio" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+</div>
+
+<!-- صفحة المنتجات -->
+<div id="products">
+  <div class="product-grid">
+    <div class="product">
+      <img src="https://i.imgur.com/MJ2wnGL.jpeg" alt="منتج 1">
+      <h2>منتج 1</h2>
+      <p>السعر: 5000 DA</p>
+      <button onclick="openOrderModal('منتج 1')">طلب الآن</button>
+    </div>
+    <div class="product">
+      <img src="https://i.imgur.com/hZYLhXD.jpeg" alt="منتج 2">
+      <h2>منتج 2</h2>
+      <p>السعر: 5500 DA</p>
+      <button onclick="openOrderModal('منتج 2')">طلب الآن</button>
+    </div>
+    <div class="product">
+      <img src="https://i.imgur.com/mpUe4yr.jpeg" alt="منتج 3">
+      <h2>منتج 3</h2>
+      <p>السعر: 4500 DA</p>
+      <button onclick="openOrderModal('منتج 3')">طلب الآن</button>
+    </div>
+    <div class="product">
+      <img src="https://i.imgur.com/ygY6O4R.jpeg" alt="منتج 4">
+      <h2>منتج 4</h2>
+      <p>السعر: 4500 DA</p>
+      <button onclick="openOrderModal('منتج 4')">طلب الآن</button>
+    </div>
+    <div class="product">
+      <img src="https://i.imgur.com/eD4PU7k.jpeg" alt="منتج 5">
+      <h2>منتج 5</h2>
+      <p>السعر: 3000 DA</p>
+      <button onclick="openOrderModal('منتج 5')">طلب الآن</button>
+    </div>
+    <div class="product">
+      <img src="https://i.imgur.com/8vk00xS.jpeg" alt="منتج 6">
+      <h2>منتج 6</h2>
+      <p>السعر: 3500 DA</p>
+      <button onclick="openOrderModal('منتج 6')">طلب الآن</button>
+    </div>
+  </div>
+</div>
+
+<!-- نموذج الطلب -->
+<div id="orderModal">
+  <form id="orderForm">
+    <h2 style="color:gold;text-align:center;">تأكيد الطلب</h2>
+    <input type="text" id="buyerName" placeholder="الاسم الكامل" required>
+    <input type="text" id="buyerPhone" placeholder="رقم الهاتف" required>
+    <input type="text" id="buyerState" placeholder="الولاية" required>
+    <div style="display:flex; justify-content:space-between;">
+      <button type="submit">إرسال الطلب</button>
+      <button type="button" onclick="orderModal.style.display='none'">إغلاق</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const box = document.getElementById('box');
+  const intro = document.getElementById('intro');
+  const products = document.getElementById('products');
+  const boomAudio = document.getElementById('boomAudio');
+  const orderModal = document.getElementById('orderModal');
+  const orderForm = document.getElementById('orderForm');
+  let currentProduct = '';
+
+  // تأثير انفجار وتلاشي الصندوق
+  box.addEventListener('click', () => {
+    boomAudio.play();
+    box.classList.add('fadeOut');
+    setTimeout(() => {
+      intro.style.display = 'none';
+      products.style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }, 600);
+  });
+
+  // فتح نموذج الطلب
+  function openOrderModal(productName){
+    currentProduct = productName;
+    orderModal.style.display = 'flex';
+  }
+
+  // إرسال الطلب عبر SMS
+  orderForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('buyerName').value;
+    const phone = document.getElementById('buyerPhone').value;
+    const state = document.getElementById('buyerState').value;
+    const smsText = `المنتج: ${currentProduct}%0Aالاسم: ${name}%0Aرقم الهاتف: ${phone}%0Aالولاية: ${state}`;
+    const smsNumber = '+213697892839';
+    window.location.href = `sms:${smsNumber}?body=${smsText}`;
+    orderModal.style.display = 'none';
+    orderForm.reset();
+  });
+</script>
+
+</body>
+</html>
